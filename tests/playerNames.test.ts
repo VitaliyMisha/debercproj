@@ -30,6 +30,11 @@ describe('playerNames persistence', () => {
     expect(loadPlayerNames()).toEqual(['Ваня', 'Петро']);
   });
 
+  it('loadPlayerNames drops old emoji prefixes and the duplicates they leave behind', () => {
+    localStorage.setItem('playerNames', JSON.stringify(['🐰 Заєць', 'Оля', 'Заєць', '🥷 Кіш', '⭐ Іра']));
+    expect(loadPlayerNames()).toEqual(['Оля', 'Заєць', 'Кіш', '⭐ Іра']);
+  });
+
   it('loadPlayerNames returns [] when key absent', () => {
     expect(loadPlayerNames()).toEqual([]);
   });

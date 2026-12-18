@@ -1,4 +1,5 @@
 import type { Game, GameRulesConfig, Round, SavedGameState } from '../types';
+import { stripEggEmoji } from './playerEasterEggs';
 
 /** Single source of truth for default rules (used by App and the spectator hook). */
 export const DEFAULT_GAME_RULES: GameRulesConfig = {
@@ -15,11 +16,18 @@ const WIN_COUNTS_KEY = 'playerWinCounts';
  * Key for the persisted win-counts record. Player ids are regenerated every
  * game, so wins are keyed by normalised player name instead.
  */
-export const winCountKey = (name: string): string => name.trim().toLowerCase();
+export const winCountKey = (name: string): string => stripEggEmoji(name.trim()).trim().toLowerCase();
 
 export const loadWinCounts = (): Record<string, number> => {
   const stored = localStorage.getItem(WIN_COUNTS_KEY);
-  return stored ? JSON.parse(stored) : {};
+  const counts: Record<string, number> = stored ? JSON.parse(stored) : {};
+  // Re-key through winCountKey: wins stored under an old «🐰 заєць» key join «заєць».
+  const merged: Record<string, number> = {};
+  for (const [key, n] of Object.entries(counts)) {
+    const k = winCountKey(key);
+    merged[k] = (merged[k] ?? 0) + n;
+  }
+  return merged;
 };
 
 export const saveWinCounts = (counts: Record<string, number>) => {
@@ -307,7 +315,9 @@ export function loadGameState(): SavedGameState | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed?.game?.players || !Array.isArray(parsed.game.rounds)) return null;
-    return parsed as SavedGameState;
+    const state = parsed as SavedGameState;
+    for (const p of state.game.players) p.name = stripEggEmoji(p.name);
+    return state;
   } catch {
     return null;
   }
@@ -324,7 +334,10 @@ export function loadPlayerNames(): string[] {
     const raw = localStorage.getItem(PLAYER_NAMES_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    const names: string[] = parsed.map(stripEggEmoji);
+    // Stripping can leave duplicates («🐰 Заєць» + «Заєць»): keep the latest one.
+    return names.filter((n, i) => !names.slice(i + 1).some((m) => m.toLowerCase() === n.toLowerCase()));
   } catch {
     return [];
   }

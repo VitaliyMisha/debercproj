@@ -7,7 +7,7 @@ export const initialOf = (name: string, fallback = '?'): string => Array.from(na
 interface AvatarProps {
   name: string;
   fallback?: string;
-  /** Size classes, e.g. 'w-9 h-9'. */
+  /** Size classes, e.g. 'w-18 h-18'. */
   className?: string;
   /** Holographic glare over the card — for the leader / winner only. */
   shine?: boolean;
@@ -24,7 +24,7 @@ const layer = (z: number, extra = '') => ({ transform: `translateZ(calc(var(--u)
  * hand-cut sticker popping out of it — a drawn character for known players (`stickerOf`),
  * otherwise a battered gold initial. Needs `StickerDefs` mounted once.
  */
-export const Avatar: React.FC<AvatarProps> = ({ name, fallback = '?', className = 'w-8 h-8', shine = false }) => {
+export const Avatar: React.FC<AvatarProps> = ({ name, fallback = '?', className = 'w-16 h-16', shine = false }) => {
   const sticker = stickerOf(name);
   const label = initialOf(name, fallback);
   const suit = suitOf(name);

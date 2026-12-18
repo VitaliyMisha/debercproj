@@ -46,6 +46,15 @@ describe('savedGame persistence', () => {
     expect(loadGameState()).toEqual(mockState);
   });
 
+  it('loadGameState drops old emoji prefixes from player names', () => {
+    const players = [
+      { id: 1001, name: '🐰 Заєць', winCount: 0 },
+      { id: 1002, name: '⭐ Іра', winCount: 1 },
+    ];
+    saveGameState({ ...mockState, game: { ...mockState.game, players } });
+    expect(loadGameState()?.game.players.map((p) => p.name)).toEqual(['Заєць', '⭐ Іра']);
+  });
+
   it('loadGameState returns null when key absent', () => {
     expect(loadGameState()).toBeNull();
   });

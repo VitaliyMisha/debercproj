@@ -5,32 +5,30 @@ export type Suit = '♠' | '♥' | '♦' | '♣';
 const SUITS: Suit[] = ['♠', '♥', '♦', '♣'];
 const STICKER_SUIT: Record<StickerId, Suit> = { rabbit: '♥', bear: '♠', dog: '♦', dulcimer: '♣' };
 
-/** Known players: emoji prefixed to the typed name and/or a drawn sticker avatar. */
-const EASTER_EGGS: Array<{ keywords: string[]; emoji?: string; sticker?: StickerId }> = [
-  { keywords: ['заєць', 'заєц', 'заец', 'заець', 'косой'], emoji: '🐰', sticker: 'rabbit' },
-  { keywords: ['бая', 'кот'], emoji: '😸' },
-  { keywords: ['киш', 'кіш'], emoji: '🐻', sticker: 'bear' },
-  { keywords: ['сірко', 'сирко'], emoji: '🐶', sticker: 'dog' },
-  { keywords: ['горох'], emoji: '🫛' },
-  { keywords: ['ося'], emoji: '🥥' },
+/** Known players who get a drawn sticker avatar. */
+const EASTER_EGGS: Array<{ keywords: string[]; sticker: StickerId }> = [
+  { keywords: ['заєць', 'заєц', 'заец', 'заець', 'косой'], sticker: 'rabbit' },
+  { keywords: ['киш', 'кіш'], sticker: 'bear' },
+  { keywords: ['сірко', 'сирко'], sticker: 'dog' },
   { keywords: ['цимбал'], sticker: 'dulcimer' },
 ];
 
 const findEgg = (key: string) => EASTER_EGGS.find(({ keywords }) => keywords.includes(key));
 
-export const applyEasterEgg = (value: string): string => {
-  const emoji = findEgg(value.trim().toLowerCase())?.emoji;
-  return emoji ? `${emoji} ${value}` : value;
-};
+/** Emoji the app used to prefix to known names before sticker avatars replaced them. */
+const LEGACY_EGG_PREFIX = /^(?:🐰|😸|🥷|🐻|🐶|🫛|🥥)\s*/u;
 
-/** Name as typed, minus the emoji prefix that `applyEasterEgg` adds. */
+/** Drops that legacy prefix from stored names; emoji a player typed themselves stay. */
+export const stripEggEmoji = (name: string): string => name.replace(LEGACY_EGG_PREFIX, '');
+
+/** Lower-cased name without any leading emoji / symbols. */
 const bareName = (name: string) =>
   name
     .replace(/^[^\p{L}]+/u, '')
     .trim()
     .toLowerCase();
 
-/** Sticker for a player name; skips the emoji prefix that `applyEasterEgg` adds. */
+/** Sticker for a player name; skips any emoji prefix. */
 export const stickerOf = (name: string): StickerId | null => findEgg(bareName(name))?.sticker ?? null;
 
 /** Card suit behind the avatar: fixed for drawn characters, stable per name for everyone else. */

@@ -42,7 +42,15 @@ describe('winCountKey', () => {
     expect(winCountKey('ЗАЄЦЬ')).toBe(winCountKey('заєць'));
   });
 
-  it('keeps easter-egg emoji prefixes as part of the key', () => {
-    expect(winCountKey('🐰 Заєць')).toBe('🐰 заєць');
+  it('ignores the old easter-egg emoji prefix, so «🐰 Заєць» and «Заєць» share wins', () => {
+    expect(winCountKey('🐰 Заєць')).toBe('заєць');
+    expect(winCountKey('⭐ Оля')).toBe('⭐ оля');
+  });
+});
+
+describe('loadWinCounts migration', () => {
+  it('merges counts stored under an old emoji-prefixed key into the plain name', () => {
+    localStorage.setItem('playerWinCounts', JSON.stringify({ '🐰 заєць': 3, заєць: 2, '🥷 кіш': 1, оля: 4 }));
+    expect(loadWinCounts()).toEqual({ заєць: 5, кіш: 1, оля: 4 });
   });
 });

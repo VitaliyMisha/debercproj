@@ -132,11 +132,11 @@ const PlayerCard: React.FC<PlayerCardProps> = ({
       {/* Warm overlay pulse when close to finish */}
       {isCloseToFinish && !isLeader && <div className="absolute inset-0 rounded-2xl pointer-events-none close-finish-overlay" />}
 
-      {/* Avatar + name */}
-      <div className="flex items-center gap-2">
-        <Avatar name={player.name} shine={isLeader} />
+      {/* Avatar on top, name + badges under it */}
+      <Avatar name={player.name} className="w-24 h-24 mx-auto mt-1" shine={isLeader} />
+      <div className="flex items-center justify-center gap-1.5 min-w-0">
         <span className="text-white/80 font-sans text-sm font-medium truncate">{player.name}</span>
-        <div className="ml-auto flex items-center gap-1">
+        <div className="flex items-center gap-1 shrink-0">
           {streak >= 3 && (
             <span
               className="text-[10px] font-bold text-orange-300 bg-orange-500/15 border border-orange-400/30 rounded-full px-1.5 py-0.5 leading-none"

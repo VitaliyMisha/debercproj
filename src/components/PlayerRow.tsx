@@ -1,6 +1,5 @@
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import { applyEasterEgg } from '../utils/playerEasterEggs';
 import { NameInput } from './NameInput';
 
 interface PlayerRowProps {
@@ -37,7 +36,7 @@ export const PlayerRow: React.FC<PlayerRowProps> = ({ index, name, isDealer, onN
         value={name}
         placeholder={t('setup.playerName', { n: index + 1 })}
         suggestions={suggestions}
-        onChange={(value) => onNameChange(applyEasterEgg(value))}
+        onChange={onNameChange}
       />
     </div>
   );

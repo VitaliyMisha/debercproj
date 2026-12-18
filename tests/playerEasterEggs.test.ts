@@ -1,16 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { applyEasterEgg, stickerOf, suitOf } from '../src/utils/playerEasterEggs';
+import { stickerOf, stripEggEmoji, suitOf } from '../src/utils/playerEasterEggs';
 
-describe('applyEasterEgg', () => {
-  it('prefixes the emoji for a known name, case- and space-insensitive', () => {
-    expect(applyEasterEgg('Заєць')).toBe('🐰 Заєць');
-    expect(applyEasterEgg(' кіш ')).toBe('🐻  кіш ');
-    expect(applyEasterEgg('Сирко')).toBe('🐶 Сирко');
+describe('stripEggEmoji', () => {
+  it('drops the emoji the app used to prefix to known names', () => {
+    expect(stripEggEmoji('🐰 Заєць')).toBe('Заєць');
+    expect(stripEggEmoji('🥷 Кіш')).toBe('Кіш');
+    expect(stripEggEmoji('🐻  кіш ')).toBe('кіш ');
+    expect(stripEggEmoji('😸 Бая')).toBe('Бая');
   });
 
-  it('leaves unknown names and names without an emoji untouched', () => {
-    expect(applyEasterEgg('Андрій')).toBe('Андрій');
-    expect(applyEasterEgg('Цимбал')).toBe('Цимбал');
+  it('keeps names without it and emoji the player chose themselves', () => {
+    expect(stripEggEmoji('Андрій')).toBe('Андрій');
+    expect(stripEggEmoji('⭐ Оля')).toBe('⭐ Оля');
+    expect(stripEggEmoji('Оля 🐰')).toBe('Оля 🐰');
   });
 });
 
@@ -22,9 +24,9 @@ describe('stickerOf', () => {
     expect(stickerOf('Цимбал')).toBe('dulcimer');
   });
 
-  it('ignores the emoji prefix added by applyEasterEgg', () => {
+  it('ignores an old emoji prefix', () => {
     expect(stickerOf('🐰 Заєць')).toBe('rabbit');
-    expect(stickerOf(applyEasterEgg('киш'))).toBe('bear');
+    expect(stickerOf('🥷 киш')).toBe('bear');
   });
 
   it('returns null for players without a drawn character', () => {

@@ -121,7 +121,7 @@ const RoundForm: React.FC<RoundFormProps> = ({
             <div key={p.id} className="space-y-2">
               {/* Player row: avatar + name + input */}
               <div className="flex items-center gap-3">
-                <Avatar name={p.name} />
+                <Avatar name={p.name} className="w-16 h-16" />
                 <span className="flex-1 text-white/80 font-sans text-sm truncate">{p.name}</span>
 
                 <div className="relative shrink-0 w-28">

@@ -128,7 +128,7 @@ const PlayerStatistics: React.FC<PlayerStatisticsProps> = ({ game, players, game
             <div key={player.id} className="px-4 py-4">
               {/* Player header */}
               <div className="flex items-center gap-3 mb-3">
-                <Avatar name={player.name} className="w-9 h-9" />
+                <Avatar name={player.name} className="w-18 h-18" />
                 <span className="text-white font-semibold text-sm flex-1 truncate">{player.name}</span>
                 <span
                   className={`font-score text-xl font-bold tabular-nums ${stats.totalScore >= 0 ? 'text-score-pos' : 'text-score-neg'}`}
