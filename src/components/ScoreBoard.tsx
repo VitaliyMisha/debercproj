@@ -134,7 +134,7 @@ const PlayerCard: React.FC<PlayerCardProps> = ({
 
       {/* Avatar + name */}
       <div className="flex items-center gap-2">
-        <Avatar name={player.name} background={isCloseToFinish && !isLeader ? 'linear-gradient(135deg, #c2410c, #ea580c)' : undefined} />
+        <Avatar name={player.name} />
         <span className="text-white/80 font-sans text-sm font-medium truncate">{player.name}</span>
         <div className="ml-auto flex items-center gap-1">
           {streak >= 3 && (

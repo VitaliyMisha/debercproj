@@ -64,18 +64,7 @@ const GameHistory: React.FC<GameHistoryProps> = ({ players }) => {
               </span>
 
               {/* Avatar */}
-              <Avatar
-                name={player.name}
-                fallback={String(idx + 1)}
-                className={`w-9 h-9 text-base text-white ${isChampion ? 'ring-2 ring-gold-from' : ''}`}
-                background={
-                  isChampion
-                    ? 'linear-gradient(135deg, #78350F, #D97706)'
-                    : isTied
-                      ? 'linear-gradient(135deg, #92400E, #F59E0B)'
-                      : undefined
-                }
-              >
+              <Avatar name={player.name} fallback={String(idx + 1)} className="w-9 h-9">
                 {isChampion ? '👑' : undefined}
               </Avatar>
 

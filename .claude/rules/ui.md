@@ -16,6 +16,8 @@ paths:
   CSS-анімації глушить media-query в `src/styles/index.css`.
 - **Спільні примітиви, не дублюй їх**: `BottomSheet` (основа `PenaltySheet`, `ShareSheet`, `RulesSheet`), `HoldButton` (підтвердження утриманням замість confirm-шторки: «Нова гра», undo раунду), `Avatar` (`initialOf`), `LangToggleButton`.
   Шторку тримай локальним станом компонента, що її відкриває, а не в `App.tsx`.
+- `Avatar` — пом'ята «жива» наліпка: намальований персонаж для відомих гравців (`stickerOf` з `utils/playerEasterEggs.ts`, там же emoji-префікси імен), для решти золота літера.
+  Персонажі, градієнти й фільтр `#st-scruff` живуть у `StickerDefs` (змонтований раз у `main.tsx`); новий персонаж = група `st-<id>` там + `sticker` у списку. SMIL усередині глушить сам `StickerDefs`.
 - **Keydown на контейнері з вкладеними кнопками** фільтруй через `e.target === e.currentTarget`, бо keydown спливає (так було з хедером `RoundHistory`).
 - `RoundForm`: поля `inputMode="numeric"`. iOS numpad не має мінуса, тому є чіп **±**. Enter або натискання чіпа переводить фокус на наступне порожнє поле.
 - `Odometer`: колонки ключуються справа, щоб цифри прокручувались, а не перемонтовувались. Індексні ключі тут свідомі (`biome-ignore` з поясненням).

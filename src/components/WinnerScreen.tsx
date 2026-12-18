@@ -52,7 +52,7 @@ export const WinnerScreen: React.FC<WinnerScreenProps> = ({
         className="w-full max-w-xs liquid-glass rounded-2xl border-2 border-gold-from p-6 text-center"
         style={{ animation: 'goldPulse 3s ease-in-out infinite' }}
       >
-        <Avatar name={winner.name} className="w-16 h-16 text-2xl text-white mx-auto mb-3" />
+        <Avatar name={winner.name} className="w-16 h-16 mx-auto mb-3" />
         <p className="font-display text-2xl text-white mb-1">{winner.name}</p>
         <p className="text-muted text-sm">{t('winner.scoreRounds', { score: totals[String(winner.id)] ?? 0, rounds: roundCount })}</p>
       </div>

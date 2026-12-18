@@ -539,6 +539,41 @@
   animation: odometerSignIn 300ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
+/* Scruffy sticker avatars (Avatar + StickerDefs): idle wobble, hop on hover/tap. */
+.avatar-sticker {
+  transform: rotate(-7deg);
+  transform-origin: 50% 60%;
+  will-change: transform;
+  animation: stickerWobble 3.2s ease-in-out infinite;
+}
+
+.avatar-sticker:hover,
+.avatar-sticker:active {
+  animation: stickerHop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+}
+
+@keyframes stickerWobble {
+  0%,
+  100% {
+    transform: rotate(-7deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-2deg) translateY(-6%);
+  }
+}
+
+@keyframes stickerHop {
+  0% {
+    transform: rotate(-7deg) scale(1);
+  }
+  60% {
+    transform: rotate(6deg) scale(1.16);
+  }
+  100% {
+    transform: rotate(3deg) scale(1.1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

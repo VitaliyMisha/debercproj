@@ -1,23 +1,7 @@
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
+import { applyEasterEgg } from '../utils/playerEasterEggs';
 import { NameInput } from './NameInput';
-
-const EASTER_EGGS: Array<{ keywords: string[]; emoji: string }> = [
-  { keywords: ['заєць', 'заєц', 'заец', 'заець', 'косой'], emoji: '🐰' },
-  { keywords: ['бая', 'кот'], emoji: '😸' },
-  { keywords: ['киш', 'кіш'], emoji: '🥷' },
-  { keywords: ['сірко', 'сирко'], emoji: '🐶' },
-  { keywords: ['горох'], emoji: '🫛' },
-  { keywords: ['ося'], emoji: '🥥' },
-];
-
-const applyEasterEgg = (value: string): string => {
-  const trimmed = value.trim().toLowerCase();
-  for (const { keywords, emoji } of EASTER_EGGS) {
-    if (keywords.includes(trimmed)) return `${emoji} ${value}`;
-  }
-  return value;
-};
 
 interface PlayerRowProps {
   index: number;
