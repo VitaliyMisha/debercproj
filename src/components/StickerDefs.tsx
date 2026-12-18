@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Shared SVG defs for the scruffy sticker avatars (`Avatar`): gradients, the
- * hand-cut sticker filter and the drawn characters `#st-rabbit|bear|dog|dulcimer`.
+ * Shared SVG defs for the 3D card-sticker avatars (`Avatar`): gradients, the layer
+ * filters (shadow / hand-cut border / character), the card and the drawn characters
+ * `#st-rabbit|bear|dog|dulcimer`.
  * Rendered once at the app root; ids must stay unique in the document.
  */
 export const StickerDefs: React.FC = () => {
@@ -64,25 +65,61 @@ export const StickerDefs: React.FC = () => {
           <circle cx="1.5" cy="1.5" r=".45" fill="#c98b5a" />
         </pattern>
 
-        {/* наліпка, вирізана ножицями: нерівний край + «гуляючі» лінії */}
-        <filter id="st-scruff" x="-30%" y="-30%" width="160%" height="160%">
+        {/* 3D-наліпка з трьох шарів: тінь (st-shadow), нерівна облямівка (st-border), персонаж (st-char) */}
+        <filter id="st-border" x="-35%" y="-35%" width="170%" height="170%">
           <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d" />
           <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="3" result="n" />
           <feDisplacementMap in="d" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="dd" />
           <feFlood floodColor="#fffaf0" />
-          <feComposite in2="dd" operator="in" result="w" />
-          <feGaussianBlur in="dd" stdDeviation="2.5" result="sb" />
-          <feOffset in="sb" dx="1.5" dy="4" result="so" />
-          <feFlood floodColor="#000" floodOpacity=".55" />
-          <feComposite in2="so" operator="in" result="sh" />
+          <feComposite in2="dd" operator="in" />
+        </filter>
+        <filter id="st-shadow" x="-35%" y="-35%" width="170%" height="170%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+          <feComponentTransfer>
+            <feFuncA type="linear" slope=".55" />
+          </feComponentTransfer>
+        </filter>
+        <filter id="st-char" x="-35%" y="-35%" width="170%" height="170%">
           <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="1" seed="7" result="n2" />
           <feDisplacementMap in="SourceGraphic" in2="n2" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="wob" />
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="ib" />
+          <feOffset in="ib" dx="1" dy="2.5" result="io" />
+          <feFlood floodColor="#000" floodOpacity=".3" />
+          <feComposite in2="io" operator="in" result="cast" />
           <feMerge>
-            <feMergeNode in="sh" />
-            <feMergeNode in="w" />
+            <feMergeNode in="cast" />
             <feMergeNode in="wob" />
           </feMerge>
         </filter>
+
+        {/* гральна карта позаду персонажа + голографічний відблиск лідера */}
+        <linearGradient id="st-cardFace" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fffdf5" />
+          <stop offset="1" stopColor="#e6dcc0" />
+        </linearGradient>
+        <linearGradient id="st-cardRim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff3c4" />
+          <stop offset=".3" stopColor="#fcd34d" />
+          <stop offset=".6" stopColor="#b45309" />
+          <stop offset=".85" stopColor="#fde68a" />
+          <stop offset="1" stopColor="#92400e" />
+        </linearGradient>
+        <radialGradient id="st-felt" cx=".5" cy=".35" r=".8">
+          <stop offset="0" stopColor="#1f6b35" />
+          <stop offset="1" stopColor="#0b2e17" />
+        </radialGradient>
+        <linearGradient id="st-glare" x1="0" y1="0" x2="1" y2=".35">
+          <stop offset=".34" stopColor="#fff" stopOpacity="0" />
+          <stop offset=".42" stopColor="#f9a8d4" stopOpacity=".55" />
+          <stop offset=".47" stopColor="#fde68a" stopOpacity=".7" />
+          <stop offset=".5" stopColor="#fff" stopOpacity=".95" />
+          <stop offset=".53" stopColor="#a7f3d0" stopOpacity=".7" />
+          <stop offset=".58" stopColor="#93c5fd" stopOpacity=".55" />
+          <stop offset=".66" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <clipPath id="st-cardClip">
+          <rect x="14" y="4" width="72" height="96" rx="9" />
+        </clipPath>
 
         {/* ЗАЄЦЬ: одне вухо надірване, друге зламане й заклеєне пластирем, невиспаний, з колоском */}
         <g id="st-rabbit" stroke="#2b1d14" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">

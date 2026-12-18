@@ -539,38 +539,75 @@
   animation: odometerSignIn 300ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
-/* Scruffy sticker avatars (Avatar + StickerDefs): idle wobble, hop on hover/tap. */
+/* 3D card-sticker avatars (Avatar + StickerDefs): layers at different depths, slow sway, hop on tap.
+   --u is one "design pixel" of a 180px avatar, so the depth scales with the avatar size. */
 .avatar-sticker {
-  transform: rotate(-7deg);
-  transform-origin: 50% 60%;
-  will-change: transform;
-  animation: stickerWobble 3.2s ease-in-out infinite;
+  container-type: inline-size;
+  --u: 0.556cqw;
 }
 
-.avatar-sticker:hover,
-.avatar-sticker:active {
-  animation: stickerHop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+.avatar-persp {
+  width: 100%;
+  height: 100%;
+  perspective: calc(var(--u) * 520);
 }
 
-@keyframes stickerWobble {
+.avatar-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: stickerSway 4.5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.avatar-stack > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.avatar-sticker:active .avatar-stack {
+  animation: stickerHop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* Leader's holographic glare runs in step with the sway. */
+.avatar-glare {
+  animation: stickerGlare 4.5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes stickerSway {
   0%,
   100% {
-    transform: rotate(-7deg) translateY(0);
+    transform: rotateY(-26deg) rotateX(9deg) rotateZ(-5deg);
   }
   50% {
-    transform: rotate(-2deg) translateY(-6%);
+    transform: rotateY(24deg) rotateX(-5deg) rotateZ(-2deg);
   }
 }
 
 @keyframes stickerHop {
   0% {
-    transform: rotate(-7deg) scale(1);
+    transform: rotateY(-20deg) scale(1);
   }
-  60% {
-    transform: rotate(6deg) scale(1.16);
+  55% {
+    transform: rotateY(10deg) scale(1.14) translateY(-6%);
   }
   100% {
-    transform: rotate(3deg) scale(1.1);
+    transform: rotateY(-20deg) scale(1);
+  }
+}
+
+@keyframes stickerGlare {
+  0%,
+  100% {
+    transform: translateX(-80px);
+  }
+  50% {
+    transform: translateX(80px);
   }
 }
 

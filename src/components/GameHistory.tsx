@@ -64,9 +64,7 @@ const GameHistory: React.FC<GameHistoryProps> = ({ players }) => {
               </span>
 
               {/* Avatar */}
-              <Avatar name={player.name} fallback={String(idx + 1)} className="w-9 h-9">
-                {isChampion ? '👑' : undefined}
-              </Avatar>
+              <Avatar name={player.name} fallback={String(idx + 1)} className="w-9 h-9" shine={isChampion} />
 
               {/* Name + bar */}
               <div className="flex-1 min-w-0">

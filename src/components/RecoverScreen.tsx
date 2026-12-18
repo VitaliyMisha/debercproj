@@ -51,7 +51,7 @@ export const RecoverScreen: React.FC<RecoverScreenProps> = ({ savedState, gameRu
               <div key={player.id} className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Avatar name={player.name} />
+                    <Avatar name={player.name} shine={isWinner} />
                     <span className="text-white text-sm font-medium font-sans">
                       {player.name}
                       {isWinner && <span className="ml-1.5 text-xs text-[#FBBF24]">👑</span>}

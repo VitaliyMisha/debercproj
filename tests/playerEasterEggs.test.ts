@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyEasterEgg, stickerOf } from '../src/utils/playerEasterEggs';
+import { applyEasterEgg, stickerOf, suitOf } from '../src/utils/playerEasterEggs';
 
 describe('applyEasterEgg', () => {
   it('prefixes the emoji for a known name, case- and space-insensitive', () => {
@@ -31,5 +31,24 @@ describe('stickerOf', () => {
     expect(stickerOf('Андрій')).toBeNull();
     expect(stickerOf('😸 Бая')).toBeNull();
     expect(stickerOf('')).toBeNull();
+  });
+});
+
+describe('suitOf', () => {
+  it('gives known players their fixed suit, emoji prefix ignored', () => {
+    expect(suitOf('Заєць')).toBe('♥');
+    expect(suitOf('🐻 Кіш')).toBe('♠');
+    expect(suitOf('Сирко')).toBe('♦');
+    expect(suitOf('Цимбал')).toBe('♣');
+  });
+
+  it('is stable per name for everyone else, ignoring case and spaces', () => {
+    expect(['♠', '♥', '♦', '♣']).toContain(suitOf('Андрій'));
+    expect(suitOf(' андрій ')).toBe(suitOf('Андрій'));
+  });
+
+  it('spreads other players over more than one suit', () => {
+    const suits = new Set(['Андрій', 'Оля', 'Марта', 'Віталій', 'Петро', 'Іра'].map(suitOf));
+    expect(suits.size).toBeGreaterThan(1);
   });
 });
