@@ -15,11 +15,14 @@ interface RoundFormProps {
   onChipClick?: (token: string) => void;
 }
 
-const TOKEN_HINTS = ['Б', 'ХВ', 'ВІС'] as const;
+const TOKEN_HINTS = ['Б', 'ХВ', 'БХВ', 'ВІС'] as const;
+/** БХВ (Б + ХВ in one cell) reads better on the chip with a plus. */
+const chipLabel = (token: string) => (token === 'БХВ' ? 'Б+ХВ' : token);
 
 const TOKEN_COLORS: Record<string, string> = {
   Б: 'text-token-b border-token-b/60 bg-token-b/10',
   ХВ: 'text-score-neg border-score-neg/60 bg-score-neg/10',
+  БХВ: 'text-score-neg border-score-neg/60 bg-score-neg/10',
   ВІС: 'text-token-vis border-token-vis/60 bg-token-vis/10',
 };
 
@@ -27,6 +30,7 @@ const TOKEN_COLORS: Record<string, string> = {
 const CHIP_STYLES: Record<string, { bg: string; accent: string; textColor: string }> = {
   Б: { bg: '#78350F', accent: '#D97706', textColor: '#FCD34D' },
   ХВ: { bg: '#7F1D1D', accent: '#DC2626', textColor: '#FCA5A5' },
+  БХВ: { bg: '#7C2D12', accent: '#EA580C', textColor: '#FDBA74' },
   ВІС: { bg: '#3B0764', accent: '#7C3AED', textColor: '#C4B5FD' },
 };
 
@@ -45,12 +49,13 @@ const RoundForm: React.FC<RoundFormProps> = ({
   const { t } = useTranslation();
   const allowVis = gameRules?.allowVis !== false;
   const placeholder = allowVis ? t('round.placeholder') : t('round.placeholderNoVis');
-  const validTokens = allowVis ? TOKEN_HINTS : (['Б', 'ХВ'] as const);
+  const validTokens = allowVis ? TOKEN_HINTS : (['Б', 'ХВ', 'БХВ'] as const);
 
   const inputRefs = useRef(new Map<number, HTMLInputElement>());
   const addButtonRef = useRef<HTMLButtonElement>(null);
 
-  const isBToken = (v: string | number) => String(v).toUpperCase() === 'Б';
+  // БХВ takes the round's single Б slot too.
+  const isBToken = (v: string | number) => ['Б', 'БХВ'].includes(String(v).trim().toUpperCase());
   const isVisToken = (v: string | number) => String(v).toUpperCase() === 'ВІС';
 
   /** Moves focus to the next player with an empty score; all filled → the Add button. */
@@ -77,7 +82,7 @@ const RoundForm: React.FC<RoundFormProps> = ({
   };
 
   const tokenAlreadyTakenFor = (playerId: number, token: string): boolean => {
-    if (token === 'Б') {
+    if (isBToken(token)) {
       return Object.entries(scores).some(([id, v]) => id !== String(playerId) && isBToken(v));
     }
     if (token === 'ВІС') {
@@ -180,7 +185,7 @@ const RoundForm: React.FC<RoundFormProps> = ({
                       type="button"
                       onClick={() => fillToken(p.id, token)}
                       disabled={isDisabled}
-                      aria-label={t('round.setToken', { token, name: p.name })}
+                      aria-label={t('round.setToken', { token: chipLabel(token), name: p.name })}
                       className="h-7 px-2.5 rounded-full text-xs font-bold transition-all duration-150 active:scale-[0.93] disabled:opacity-30 disabled:cursor-not-allowed"
                       style={{
                         background: isActive ? `radial-gradient(circle at 35% 35%, ${chip.accent}dd, ${chip.bg})` : `${chip.bg}88`,
@@ -193,7 +198,7 @@ const RoundForm: React.FC<RoundFormProps> = ({
                         outlineOffset: '2px',
                       }}
                     >
-                      {token}
+                      {chipLabel(token)}
                     </button>
                   );
                 })}

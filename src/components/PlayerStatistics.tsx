@@ -64,6 +64,11 @@ const PlayerStatistics: React.FC<PlayerStatisticsProps> = ({ game, players, game
         bCount++;
         effectiveScore = typeof score === 'number' ? score : bCount >= 2 ? secondBPenalty : 0;
         if (effectiveScore < 0) negativeRounds++;
+      } else if (token === 'БХВ') {
+        bCount++;
+        hvCount++;
+        effectiveScore = typeof score === 'number' ? score : hvPenalty;
+        if (effectiveScore < 0) negativeRounds++;
       } else if (token === 'ХВ') {
         hvCount++;
         effectiveScore = typeof score === 'number' ? score : hvPenalty;

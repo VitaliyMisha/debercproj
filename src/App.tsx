@@ -488,7 +488,7 @@ export default function App() {
   const handleChipClick = useCallback(
     (token: string) => {
       if (token === 'ВІС') visPlay();
-      else if (token === 'ХВ') hvSound();
+      else if (token === 'ХВ' || token === 'БХВ') hvSound();
       else chipClick();
     },
     [visPlay, hvSound, chipClick]

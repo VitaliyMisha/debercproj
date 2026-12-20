@@ -56,8 +56,8 @@ describe('RulesSheet', () => {
     // A ВіС-only edge case must not survive on its own either
     expect(screen.queryByText(/підвішена сума дорівнює нулю/)).toBeNull();
     // Token list switches to the two-token wording
-    expect(screen.getByText(/Токенів два: Б і ХВ/)).toBeTruthy();
-    expect(screen.queryByText(/Токенів три/)).toBeNull();
+    expect(screen.getByText(/Токени: Б, ХВ і БХВ\./)).toBeTruthy();
+    expect(screen.queryByText(/Токени: Б, ХВ, БХВ і ВіС/)).toBeNull();
     // Non-ВіС edge cases stay
     expect(screen.getByText(/Рівно 510 очок — це вже перемога/)).toBeTruthy();
   });
@@ -65,7 +65,7 @@ describe('RulesSheet', () => {
   it('keeps the ВіС section when the rule is on', () => {
     renderSheet();
     expect(screen.getByRole('heading', { name: 'ВіС — вісімка' })).toBeTruthy();
-    expect(screen.getByText(/Токенів три: Б, ХВ і ВіС/)).toBeTruthy();
+    expect(screen.getByText(/Токени: Б, ХВ, БХВ і ВіС/)).toBeTruthy();
   });
 
   it('scrolls to a section when its table-of-contents entry is pressed', async () => {

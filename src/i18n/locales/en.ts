@@ -35,8 +35,8 @@ export const en: typeof uk = {
   },
   round: {
     roundLabel: 'Round',
-    placeholder: '0, Б, ХВ, ВІС',
-    placeholderNoVis: '0, Б, ХВ',
+    placeholder: '0, Б, ХВ, БХВ, ВІС',
+    placeholderNoVis: '0, Б, ХВ, БХВ',
     scoreFor: 'Score for {{name}}',
     setToken: 'Set {{token}} for {{name}}',
     toggleSign: 'Toggle sign for {{name}}',
@@ -56,7 +56,7 @@ export const en: typeof uk = {
     edit: 'Edit',
     save: 'Save',
     cancelEdit: 'Cancel',
-    invalidHint: 'Enter numbers or Б / ХВ / ВІС',
+    invalidHint: 'Enter numbers or Б / ХВ / БХВ / ВІС',
   },
   score: {
     title: 'Score',
@@ -121,8 +121,8 @@ export const en: typeof uk = {
     crashReload: 'Reload',
     oneB: 'Only one player can take Б per round.',
     oneVis: 'Only one player can play ВіС per round.',
-    invalidScores: 'Fill in all fields with valid values (number, Б, ХВ, or ВІС).',
-    invalidScoresNoVis: 'Fill in all fields with valid values (number, Б, or ХВ).',
+    invalidScores: 'Fill in all fields with valid values (number, Б, ХВ, БХВ, or ВІС).',
+    invalidScoresNoVis: 'Fill in all fields with valid values (number, Б, ХВ, or БХВ).',
   },
   rules: {
     open: 'How to play',
@@ -141,8 +141,8 @@ export const en: typeof uk = {
       input: {
         title: 'Entering scores',
         body: ['Every round each player gets one value — either a number or a token.', 'Numbers may be negative, for example −20.'],
-        tokens: 'There are three tokens: Б, ХВ and ВіС. Upper or lower case makes no difference.',
-        tokensNoVis: 'There are two tokens: Б and ХВ. Upper or lower case makes no difference.',
+        tokens: 'Tokens: Б, ХВ, БХВ and ВіС. Upper or lower case makes no difference.',
+        tokensNoVis: 'Tokens: Б, ХВ and БХВ. Upper or lower case makes no difference.',
       },
       b: {
         title: 'Б — the bomb',
@@ -158,6 +158,7 @@ export const en: typeof uk = {
         body: [
           'Immediately subtracts {{hv}} points. It carries nothing into later rounds.',
           'Several ХВ in different rounds each count separately.',
+          "Б+ХВ (БХВ) — the player took no tricks: a Б by the usual rule plus ХВ. With no earlier Б it costs just {{hv}}; after that {{hv}} plus {{secondB}}. It uses up the round's single Б.",
         ],
       },
       vis: {

@@ -34,4 +34,20 @@ describe('PlayerStatistics — Б vs ХВ', () => {
     expect(tokenCount('Б')).toBe('2');
     expect(tokenCount('ХВ')).toBe('1');
   });
+
+  it('counts БХВ as one Б and one ХВ', () => {
+    const game: Game = {
+      id: 1,
+      createdAt: '2026-12-20',
+      players,
+      dealerId: 1,
+      rounds: [
+        { id: 1, number: 1, scores: { '1': 'БХВ', '2': 80 }, tokens: { '1': 'БХВ' } },
+        { id: 2, number: 2, scores: { '1': -100, '2': 60 }, tokens: { '1': 'Б' } },
+      ],
+    };
+    render(<PlayerStatistics game={game} players={players} gameRules={DEFAULT_GAME_RULES} />);
+    expect(tokenCount('Б')).toBe('2');
+    expect(tokenCount('ХВ')).toBe('1');
+  });
 });

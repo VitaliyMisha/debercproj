@@ -75,7 +75,7 @@ const RoundHistory: React.FC<RoundHistoryProps> = ({
     setEditScores({});
   };
 
-  const placeholder = gameRules?.allowVis !== false ? '0, Б, ХВ, ВІС' : '0, Б, ХВ';
+  const placeholder = gameRules?.allowVis !== false ? '0, Б, ХВ, БХВ, ВІС' : '0, Б, ХВ, БХВ';
 
   if (rounds.length === 0) {
     return (
