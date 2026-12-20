@@ -34,11 +34,16 @@ export const saveWinCounts = (counts: Record<string, number>) => {
   localStorage.setItem(WIN_COUNTS_KEY, JSON.stringify(counts));
 };
 
+export type PenaltyToken = 'Б' | 'ХВ' | 'БХВ';
+const isPenaltyToken = (t: string): t is PenaltyToken => t === 'Б' || t === 'ХВ' || t === 'БХВ';
+/** A stored first Б: plain 'Б' or a first 'БХВ' (Б + ХВ in one cell). Later ones are stored as numbers. */
+const isFirstB = (v: unknown): boolean => v === 'Б' || v === 'БХВ';
+
 export const isValidScore = (val: string | number, gameRules?: GameRulesConfig): boolean => {
   const trimmed = val.toString().trim().toUpperCase();
   const allowVis = gameRules?.allowVis !== false;
 
-  return /^-?\d+$/.test(trimmed) || trimmed === 'Б' || trimmed === 'ХВ' || (allowVis && trimmed === 'ВІС');
+  return /^-?\d+$/.test(trimmed) || isPenaltyToken(trimmed) || (allowVis && trimmed === 'ВІС');
 };
 
 export const parseScore = (value: string | number, pid: string, playerRounds: Round[], gameRules?: GameRulesConfig): number | string => {
@@ -51,9 +56,10 @@ export const parseScore = (value: string | number, pid: string, playerRounds: Ro
 
   if (trimmed === 'ХВ') return hvPenalty;
 
-  if (trimmed === 'Б') {
-    const hadBBefore = playerRounds.some((r) => r.scores[pid] === 'Б');
-    return hadBBefore ? secondBPenalty : 'Б';
+  if (trimmed === 'Б' || trimmed === 'БХВ') {
+    const hadBBefore = playerRounds.some((r) => isFirstB(r.scores[pid]));
+    if (trimmed === 'Б') return hadBBefore ? secondBPenalty : 'Б';
+    return hadBBefore ? hvPenalty + secondBPenalty : 'БХВ';
   }
 
   if (trimmed === 'ВІС' && gameRules?.allowVis !== false) {
@@ -64,18 +70,18 @@ export const parseScore = (value: string | number, pid: string, playerRounds: Ro
   return Number.isNaN(parsed) ? 0 : parsed;
 };
 
-/** Penalty tokens (Б / ХВ) the players typed this round, keyed by player id. */
-export const roundTokens = (raw: Record<string, string | number>): Record<string, 'Б' | 'ХВ'> => {
-  const tokens: Record<string, 'Б' | 'ХВ'> = {};
+/** Penalty tokens (Б / ХВ / БХВ) the players typed this round, keyed by player id. */
+export const roundTokens = (raw: Record<string, string | number>): Record<string, PenaltyToken> => {
+  const tokens: Record<string, PenaltyToken> = {};
   for (const [pid, v] of Object.entries(raw)) {
     const t = String(v).trim().toUpperCase();
-    if (t === 'Б' || t === 'ХВ') tokens[pid] = t;
+    if (isPenaltyToken(t)) tokens[pid] = t;
   }
   return tokens;
 };
 
 /** Б / ХВ actually taken in this cell. Legacy rounds (no `tokens`) fall back to guessing from the stored value. */
-export const penaltyToken = (round: Round, pid: string, gameRules: GameRulesConfig): 'Б' | 'ХВ' | null => {
+export const penaltyToken = (round: Round, pid: string, gameRules: GameRulesConfig): PenaltyToken | null => {
   if (round.tokens) return round.tokens[pid] ?? null;
   const s = round.scores[pid];
   if (s === 'Б') return 'Б';
@@ -116,7 +122,7 @@ export const getVisDisplayValue = (roundIndex: number, playerId: number, rounds:
   let bCount = 0;
   for (let i = 0; i < roundIndex; i++) {
     const prevVal = rounds[i].scores[pid];
-    if (prevVal === 'Б') {
+    if (isFirstB(prevVal)) {
       bCount++;
     } else if (isVis(prevVal) && gameRules.allowVis) {
       // Follow tie chain for this prior ВіС, but only up to roundIndex.
@@ -169,7 +175,7 @@ export const roundEvents = (
 ): Record<string, RoundEvent> => {
   const events: Record<string, RoundEvent> = {};
   for (const [pid, token] of Object.entries(roundTokens(raw))) {
-    events[pid] = token === 'ХВ' ? 'hv' : parsed[pid] === 'Б' ? 'b' : 'b2';
+    events[pid] = token !== 'Б' ? 'hv' : parsed[pid] === 'Б' ? 'b' : 'b2';
   }
   for (const pid of Object.keys(parsed)) {
     const playerId = Number(pid);
@@ -223,7 +229,7 @@ export type RoundTokenViolation = 'oneB' | 'oneVis';
  */
 export const validateRoundTokens = (scores: Record<string, number | string>): RoundTokenViolation | null => {
   const values = Object.values(scores).map((v) => String(v).trim().toUpperCase());
-  if (values.filter((v) => v === 'Б').length > 1) return 'oneB';
+  if (values.filter((v) => v === 'Б' || v === 'БХВ').length > 1) return 'oneB';
   if (values.filter((v) => v === 'ВІС').length > 1) return 'oneVis';
   return null;
 };
@@ -275,7 +281,7 @@ export const calculateGameTotals = (game: Game, gameRules: GameRulesConfig): Rec
 
     for (const [pid, val] of Object.entries(round.scores)) {
       const playerId = Number(pid);
-      if (val === 'Б') {
+      if (isFirstB(val)) {
         bCounts[playerId] += 1;
         if (bCounts[playerId] >= 2) {
           totals[playerId] += gameRules.secondBPenalty;
@@ -292,7 +298,7 @@ export const calculateGameTotals = (game: Game, gameRules: GameRulesConfig): Rec
         let roundScore = 0;
         if (typeof val === 'number') {
           roundScore = val;
-        } else if (val === 'ХВ') {
+        } else if (val === 'ХВ' || val === 'БХВ') {
           roundScore = gameRules.hvPenalty;
         }
         totals[playerId] += roundScore + (currentRoundBonuses[playerId] || 0);

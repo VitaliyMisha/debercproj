@@ -720,3 +720,56 @@ describe('penaltyToken', () => {
     expect(penaltyToken(r({ '1': 40 }), '1', rules)).toBeNull();
   });
 });
+
+// ─── БХВ (Б + ХВ in one cell) ────────────────────────────────────────────────
+
+describe('БХВ token', () => {
+  it('is a valid score in any case', () => {
+    expect(isValidScore('бхв')).toBe(true);
+    expect(isValidScore('БХВ', strictRules)).toBe(true);
+  });
+
+  it('parses to the string БХВ when the player had no Б yet', () => {
+    expect(parseScore('бхв', '1', [], rules)).toBe('БХВ');
+  });
+
+  it('parses to hvPenalty + secondBPenalty after an earlier Б', () => {
+    expect(parseScore('БХВ', '1', [round(1, { '1': 'Б', '2': 10 })], rules)).toBe(-200);
+    expect(parseScore('БХВ', '1', [round(1, { '1': 'Б', '2': 10 })], customRules)).toBe(-250);
+  });
+
+  it('makes the next plain Б a second one', () => {
+    expect(parseScore('Б', '1', [round(1, { '1': 'БХВ', '2': 10 })], rules)).toBe(-100);
+  });
+
+  it('is reported by roundTokens', () => {
+    expect(roundTokens({ '1': 'бхв', '2': '20' })).toEqual({ '1': 'БХВ' });
+  });
+
+  it('shares the one-Б-per-round slot', () => {
+    expect(validateRoundTokens({ '1': 'Б', '2': 'бхв' })).toBe('oneB');
+    expect(validateRoundTokens({ '1': 'БХВ', '2': 'БХВ' })).toBe('oneB');
+    expect(validateRoundTokens({ '1': 'БХВ', '2': 'ХВ' })).toBeNull();
+  });
+
+  it('totals: first БХВ = hv only, БХВ after Б = −200, Б after БХВ = −100', () => {
+    expect(calculateGameTotals(game([round(1, { '1': 'БХВ', '2': 50 })]), rules)[1]).toBe(-100);
+    expect(calculateGameTotals(game([round(1, { '1': 'Б', '2': 0 }), round(2, { '1': -200, '2': 0 })]), rules)[1]).toBe(-200);
+    expect(calculateGameTotals(game([round(1, { '1': 'БХВ', '2': 0 }), round(2, { '1': -100, '2': 0 })]), rules)[1]).toBe(-200);
+  });
+
+  it('counts as an earlier Б when a later ВіС is lost', () => {
+    const g = game([round(1, { '1': 'БХВ', '2': 0 }), round(2, { '1': 'ВІС', '2': 50 }), round(3, { '1': 10, '2': 40 })]);
+    expect(getVisDisplayValue(1, 1, g.rounds, rules)).toBe(-100);
+    // −100 (БХВ) −100 (ВіС lost = second Б) + 10
+    expect(calculateGameTotals(g, rules)[1]).toBe(-190);
+  });
+
+  it('fires the ХВ reaction', () => {
+    expect(roundEvents([], { '1': 'БХВ', '2': '30' }, { '1': 'БХВ', '2': 30 })).toEqual({ '1': 'hv' });
+  });
+
+  it('penaltyToken returns БХВ', () => {
+    expect(penaltyToken({ ...round(1, { '1': -200 }), tokens: { '1': 'БХВ' } }, '1', rules)).toBe('БХВ');
+  });
+});

@@ -13,7 +13,7 @@ export interface Round {
    * Which penalty token each player actually took. Needed because a 2nd+ Б and a ХВ are both
    * stored in `scores` as the same penalty number. Absent on rounds saved before it existed.
    */
-  tokens?: Record<string, 'Б' | 'ХВ'>;
+  tokens?: Record<string, 'Б' | 'ХВ' | 'БХВ'>;
 }
 
 export interface Game {
