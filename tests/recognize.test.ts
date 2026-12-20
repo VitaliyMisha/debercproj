@@ -87,3 +87,32 @@ describe('handleRecognize', () => {
     expect(await res.json()).toEqual({ cards: [{ rank: 'A', suit: '♥' }] });
   });
 });
+
+describe('handleRecognize table mode', () => {
+  it('asks Gemini for piles and returns them normalised', async () => {
+    gemini(
+      200,
+      JSON.stringify({
+        piles: [
+          { position: 'left', cards: [{ rank: 'J', suit: '♠' }] },
+          {
+            position: 'right',
+            cards: [
+              { rank: 'J', suit: '♠' },
+              { rank: '7', suit: '♥' },
+            ],
+          },
+        ],
+      })
+    );
+    const res = await handleRecognize(req({ image: 'AAAA', mimeType: 'image/jpeg', mode: 'table' }), env);
+    expect(await res.json()).toEqual({
+      piles: [
+        { position: 'left', cards: [{ rank: 'J', suit: '♠' }] },
+        { position: 'right', cards: [{ rank: '7', suit: '♥' }] },
+      ],
+    });
+    const body = JSON.parse((fetch as unknown as ReturnType<typeof vi.fn>).mock.calls[0][1].body);
+    expect(body.generationConfig.responseSchema.required).toEqual(['piles']);
+  });
+});

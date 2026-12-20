@@ -39,3 +39,26 @@ export const normalizeCards = (raw: unknown): Card[] => {
   }
   return cards;
 };
+
+export interface Pile {
+  /** Where the model saw it ("left", "top right"…): helps tell piles apart on screen. */
+  position: string;
+  cards: Card[];
+}
+
+/** One table photo → piles. A card is real only once, so a repeat in a later pile is dropped; empty piles go. */
+export const normalizePiles = (raw: unknown): Pile[] => {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const piles: Pile[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const cards = normalizeCards((item as { cards?: unknown }).cards).filter((c) => !seen.has(c.rank + c.suit));
+    for (const c of cards) seen.add(c.rank + c.suit);
+    if (cards.length) piles.push({ position: String((item as { position?: unknown }).position ?? '').slice(0, 30), cards });
+  }
+  return piles;
+};
+
+export const missingCards = (cards: Card[]): Card[] =>
+  SUITS.flatMap((suit) => RANKS.map((rank) => ({ rank, suit }))).filter((c) => !cards.some((x) => x.rank === c.rank && x.suit === c.suit));

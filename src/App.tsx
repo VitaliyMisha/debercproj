@@ -595,7 +595,7 @@ export default function App() {
                     <RoundForm
                       players={game.players}
                       scores={scores}
-                      onScoreChange={(e, id) => setScores({ ...scores, [id]: e.target.value })}
+                      onScoreChange={(e, id) => setScores((s) => ({ ...s, [id]: e.target.value }))}
                       onAddRound={addRound}
                       roundNumber={game.rounds.length + 1}
                       isAddDisabled={isAddDisabled}

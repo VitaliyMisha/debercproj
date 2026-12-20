@@ -52,3 +52,11 @@ describe('RoundForm photo score', () => {
     expect(screen.queryByRole('button', { name: /Вписати/ })).toBeNull();
   });
 });
+
+describe('RoundForm table photo', () => {
+  it('opens one sheet for the whole table', () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByRole('button', { name: 'Одне фото на всіх' }));
+    expect(screen.getByText('Очки з фото столу')).toBeTruthy();
+  });
+});

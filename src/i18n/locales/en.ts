@@ -67,6 +67,18 @@ export const en: typeof uk = {
     breakdown: 'Cards {{cards}} + combinations {{combos}} =',
     apply: 'Enter {{n}} for {{name}}',
     ranks: { J: 'J', Q: 'Q', K: 'K', A: 'A' },
+    table: {
+      open: 'One photo for everyone',
+      title: 'Score from a table photo',
+      hint: "Fan out each player's tricks as a separate pile, leftover deck cards to the side. All in one shot.",
+      pile: 'Pile {{n}}',
+      nobody: 'nobody',
+      owner: 'Pile {{n}} — {{name}}',
+      comboFor: '{{combo}} — {{name}}',
+      missing: '{{n}} of 32 not found: {{cards}}',
+      allFound: 'All 32 cards found',
+      apply: 'Write for everyone',
+    },
     errors: {
       quota: "Today's Gemini limit is used up. Enter the score by hand or add cards with “+”.",
       offline: 'No internet — recognition is unavailable.',

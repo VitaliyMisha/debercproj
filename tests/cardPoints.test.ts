@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { type Card, cardPoints, cardsPoints, combosPoints, normalizeCards, RANKS, SUITS } from '../src/utils/cardPoints';
+import {
+  type Card,
+  cardPoints,
+  cardsPoints,
+  combosPoints,
+  missingCards,
+  normalizeCards,
+  normalizePiles,
+  RANKS,
+  SUITS,
+} from '../src/utils/cardPoints';
 
 const deck: Card[] = SUITS.flatMap((suit) => RANKS.map((rank) => ({ rank, suit })));
 
@@ -45,5 +55,35 @@ describe('normalizeCards', () => {
 
   it('returns [] for non-arrays', () => {
     expect(normalizeCards({ cards: 1 })).toEqual([]);
+  });
+});
+
+describe('normalizePiles', () => {
+  it('keeps piles in order, drops junk, a card counts only in its first pile, empty piles go', () => {
+    expect(
+      normalizePiles([
+        {
+          position: 'left',
+          cards: [
+            { rank: 'J', suit: '♠' },
+            { rank: '6', suit: '♥' },
+          ],
+        },
+        { position: 'right', cards: [{ rank: 'J', suit: '♠' }] },
+        { position: 'deck', cards: [{ rank: 'a', suit: '♦' }] },
+        'junk',
+      ])
+    ).toEqual([
+      { position: 'left', cards: [{ rank: 'J', suit: '♠' }] },
+      { position: 'deck', cards: [{ rank: 'A', suit: '♦' }] },
+    ]);
+    expect(normalizePiles(null)).toEqual([]);
+  });
+});
+
+describe('missingCards', () => {
+  it('lists deck cards nobody has', () => {
+    expect(missingCards(deck.slice(2))).toEqual(deck.slice(0, 2));
+    expect(missingCards(deck)).toEqual([]);
   });
 });

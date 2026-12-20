@@ -7,6 +7,7 @@ import type { GameRulesConfig, Player } from '../types';
 import type { Suit } from '../utils/cardPoints';
 import { Avatar } from './Avatar';
 import { PhotoScoreSheet } from './PhotoScoreSheet';
+import { TableScoreSheet } from './TableScoreSheet';
 
 interface RoundFormProps {
   players: Player[];
@@ -57,6 +58,7 @@ const RoundForm: React.FC<RoundFormProps> = ({
 
   const inputRefs = useRef(new Map<number, HTMLInputElement>());
   const [photoFor, setPhotoFor] = useState<Player | null>(null);
+  const [tablePhoto, setTablePhoto] = useState(false);
   // One trump per hand: remembered with its round number, so a new round starts without one.
   const [trump, setTrump] = useState<{ round: number; suit: Suit } | null>(null);
   const roundTrump = trump?.round === roundNumber ? trump.suit : null;
@@ -122,6 +124,15 @@ const RoundForm: React.FC<RoundFormProps> = ({
           {roundNumber}
         </div>
         <span className="text-white font-sans font-semibold">{t('round.roundLabel')}</span>
+        <button
+          type="button"
+          onClick={() => setTablePhoto(true)}
+          className="ml-auto h-8 px-3 rounded-full flex items-center gap-1.5 text-xs font-semibold border border-gold-to/40 bg-gold-from/15 text-gold-to
+            hover:border-gold-to transition-all duration-150 active:scale-[0.95]"
+        >
+          <Camera size={15} />
+          {t('photo.table.open')}
+        </button>
       </div>
 
       {/* Player inputs */}
@@ -254,6 +265,23 @@ const RoundForm: React.FC<RoundFormProps> = ({
               focusNextEmpty(photoFor.id);
             }}
             onClose={() => setPhotoFor(null)}
+          />,
+          document.body
+        )}
+      {tablePhoto &&
+        createPortal(
+          <TableScoreSheet
+            players={players}
+            trump={roundTrump}
+            onTrump={(suit) => setTrump({ round: roundNumber, suit })}
+            onApply={(points) => {
+              for (const [id, n] of Object.entries(points)) {
+                onScoreChange({ target: { value: String(n) } } as ChangeEvent<HTMLInputElement>, Number(id));
+              }
+              setTablePhoto(false);
+              addButtonRef.current?.focus();
+            }}
+            onClose={() => setTablePhoto(false)}
           />,
           document.body
         )}

@@ -9,15 +9,13 @@ import {
   cardPoints,
   cardsPoints,
   combosPoints,
+  missingCards,
   normalizeCards,
-  RANKS,
   SUITS,
   type Suit,
 } from '../utils/cardPoints';
-import { compressImage } from '../utils/compressImage';
+import { type PhotoError, recognizePhoto } from '../utils/recognizePhoto';
 import { BottomSheet } from './BottomSheet';
-
-type PhotoError = 'quota' | 'offline' | 'empty' | 'failed' | 'config';
 
 interface PhotoScoreSheetProps {
   player: Player;
@@ -50,29 +48,16 @@ export const PhotoScoreSheet: React.FC<PhotoScoreSheetProps> = ({ player, trump,
     if (!file) return;
     setShot(true);
     setError(null);
-    if (!navigator.onLine) return setError('offline');
     setLoading(true);
-    try {
-      const res = await fetch('/api/recognize', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(await compressImage(file)),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) return setError(['quota', 'config'].includes(body.error) ? body.error : 'failed');
-      const found = normalizeCards(body.cards);
-      setCards(found);
-      if (found.length === 0) setError('empty');
-    } catch {
-      setError('offline');
-    } finally {
-      setLoading(false);
-    }
+    const result = await recognizePhoto(file);
+    setLoading(false);
+    if ('error' in result) return setError(result.error);
+    const found = normalizeCards(result.data.cards);
+    setCards(found);
+    if (found.length === 0) setError('empty');
   };
 
-  const missing = SUITS.flatMap((suit) => RANKS.map((rank) => ({ rank, suit }))).filter(
-    (c) => !cards.some((x) => x.rank === c.rank && x.suit === c.suit)
-  );
+  const missing = missingCards(cards);
 
   const counter = (key: 'terz' | 'deberc', each: number) => (
     <div className="flex items-center justify-between py-2 border-b border-white/5">
