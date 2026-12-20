@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 /**
  * Shared SVG defs for the 3D card-sticker avatars (`Avatar`): gradients, the layer
  * filters (shadow / hand-cut border / character), the card and the drawn characters
- * `#st-rabbit|bear|dog|dulcimer`.
+ * `#st-rabbit|bear|dog|dulcimer|cat`.
  * Rendered once at the app root; ids must stay unique in the document.
  */
 export const StickerDefs: React.FC = () => {
@@ -23,6 +23,11 @@ export const StickerDefs: React.FC = () => {
           <stop offset="0" stopColor="#fafafa" />
           <stop offset=".65" stopColor="#e2e2e2" />
           <stop offset="1" stopColor="#a3a3a3" />
+        </radialGradient>
+        <radialGradient id="st-ginger" cx=".38" cy=".3" r=".8">
+          <stop offset="0" stopColor="#fed7aa" />
+          <stop offset=".55" stopColor="#fb923c" />
+          <stop offset="1" stopColor="#9a3412" />
         </radialGradient>
         <radialGradient id="st-brown" cx=".38" cy=".3" r=".8">
           <stop offset="0" stopColor="#b9824f" />
@@ -243,6 +248,49 @@ export const StickerDefs: React.FC = () => {
               <ellipse cx="1.4" cy="-2.2" rx="1.8" ry="1.2" fill="#e0f2fe" opacity=".85" />
               <animateMotion dur="2.6s" repeatCount="indefinite" path="M86 24 C92 14 76 8 72 16 C68 24 80 32 86 24Z" />
             </g>
+          </g>
+        </g>
+
+        {/* БАЯ: рудий дворовий кіт — надірване вухо з сережкою, шрам зі швами, одне око сонне, язик назовні, в зубах риб'ячий скелет */}
+        <g id="st-cat" stroke="#2b1d14" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+          <path d="M27 48 L22 15 L30 21 L33 17 L36 23 L44 36Z" fill="url(#st-ginger)" />
+          <path d="M28 40 L26 24 L36 33Z" fill="#fda4af" stroke="none" />
+          <path d="M57 36 L76 13 L77 47Z" fill="url(#st-ginger)" />
+          <path d="M64 35 L74 22 L74 41Z" fill="#fda4af" stroke="none" />
+          <circle cx="74.5" cy="45" r="3.2" fill="none" stroke="#fcd34d" strokeWidth="1.6" />
+          <ellipse cx="50" cy="62" rx="31" ry="26" fill="url(#st-ginger)" />
+          <path
+            d="M44 38 l2 8 M50 37 v9 M56 38 l-2 8 M22 60 l7 2 M21 67 l7 0 M78 60 l-7 2 M79 67 l-7 0"
+            fill="none"
+            stroke="#9a3412"
+            strokeWidth="2.2"
+          />
+          <ellipse cx="50" cy="73" rx="15" ry="10" fill="#fff7ed" />
+          <path d="M33 58 Q39 54 45 58 Q39 61 33 58Z" fill="#fff" />
+          <path d="M33 58 Q39 55.5 45 58" fill="none" strokeWidth="2.4" />
+          <circle cx="39.5" cy="59" r="1.3" fill="#111" stroke="none" />
+          <path d="M36 49 L42 67 M36.5 54 l3 -1 M38 58.5 l3 -1 M39.5 63 l3 -1" fill="none" stroke="#7f1d1d" strokeWidth="1.1" />
+          <ellipse cx="61" cy="57" rx="7" ry="7.5" fill="#bef264" />
+          <ellipse cx="61" cy="57" rx="1.7" ry="5.6" fill="#111" stroke="none" />
+          <circle cx="63" cy="54.5" r="1.3" fill="#fff" stroke="none" />
+          <path d="M46.5 67 L53.5 67 L50 71Z" fill="#f472b6" strokeWidth="1.2" />
+          <path d="M50 71 v3 M44 75 Q47 78 50 74 Q53 78 56 75" fill="none" strokeWidth="1.5" />
+          <path d="M48 76.5 Q50 82 52.5 76.8Z" fill="#fb7185" strokeWidth="1" />
+          <path d="M35 71 L19 69 M35 74 L20 76 M36 77 L27 81 L23 87 M65 71 L82 68 M65 74 L81 76" fill="none" strokeWidth=".9" />
+          <g>
+            <path d="M57 76 L80 83" fill="none" strokeWidth="1.4" />
+            <path d="M62 75 l-1 4.5 M66 76.2 l-1 4.6 M70 77.4 l-1 4.6 M74 78.6 l-1 4.4" fill="none" strokeWidth="1.1" />
+            <path d="M58 76.5 L53 72 L54 79Z" fill="#e5e7eb" strokeWidth="1.1" />
+            <path d="M78 82 Q82 76 89 80 Q87 87 79 86Z" fill="#e5e7eb" strokeWidth="1.2" />
+            <path d="M83.5 79.5 l2 2 M85.5 79.5 l-2 2" fill="none" strokeWidth=".9" />
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              values="0 56 76; 0 56 76; 7 56 76; -4 56 76; 0 56 76"
+              keyTimes="0;.6;.72;.86;1"
+              dur="2.8s"
+              repeatCount="indefinite"
+            />
           </g>
         </g>
 

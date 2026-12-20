@@ -1,9 +1,9 @@
 /** Drawn sticker characters, defined once in `StickerDefs` as `#st-<id>`. */
-export type StickerId = 'rabbit' | 'bear' | 'dog' | 'dulcimer';
+export type StickerId = 'rabbit' | 'bear' | 'dog' | 'dulcimer' | 'cat';
 export type Suit = '♠' | '♥' | '♦' | '♣';
 
 const SUITS: Suit[] = ['♠', '♥', '♦', '♣'];
-const STICKER_SUIT: Record<StickerId, Suit> = { rabbit: '♥', bear: '♠', dog: '♦', dulcimer: '♣' };
+const STICKER_SUIT: Record<StickerId, Suit> = { rabbit: '♥', bear: '♠', dog: '♦', dulcimer: '♣', cat: '♥' };
 
 /** Known players who get a drawn sticker avatar. */
 const EASTER_EGGS: Array<{ keywords: string[]; sticker: StickerId }> = [
@@ -11,6 +11,7 @@ const EASTER_EGGS: Array<{ keywords: string[]; sticker: StickerId }> = [
   { keywords: ['киш', 'кіш'], sticker: 'bear' },
   { keywords: ['сірко', 'сирко'], sticker: 'dog' },
   { keywords: ['цимбал'], sticker: 'dulcimer' },
+  { keywords: ['бая'], sticker: 'cat' },
 ];
 
 const findEgg = (key: string) => EASTER_EGGS.find(({ keywords }) => keywords.includes(key));
