@@ -23,12 +23,16 @@ describe('stickerOf', () => {
     expect(stickerOf('Сірко')).toBe('dog');
     expect(stickerOf('Цимбал')).toBe('dulcimer');
     expect(stickerOf('Бая')).toBe('cat');
+    expect(stickerOf('Горох')).toBe('pea');
+    expect(stickerOf('Ося')).toBe('coconut');
   });
 
   it('ignores an old emoji prefix', () => {
     expect(stickerOf('🐰 Заєць')).toBe('rabbit');
     expect(stickerOf('🥷 киш')).toBe('bear');
     expect(stickerOf('😸 Бая')).toBe('cat');
+    expect(stickerOf('🫛 горох')).toBe('pea');
+    expect(stickerOf('🥥 Ося')).toBe('coconut');
   });
 
   it('returns null for players without a drawn character', () => {
@@ -44,6 +48,8 @@ describe('suitOf', () => {
     expect(suitOf('Сирко')).toBe('♦');
     expect(suitOf('Цимбал')).toBe('♣');
     expect(suitOf('😸 Бая')).toBe('♥');
+    expect(suitOf('Горох')).toBe('♣');
+    expect(suitOf('Ося')).toBe('♦');
   });
 
   it('is stable per name for everyone else, ignoring case and spaces', () => {

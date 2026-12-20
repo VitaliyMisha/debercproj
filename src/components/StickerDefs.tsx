@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 /**
  * Shared SVG defs for the 3D card-sticker avatars (`Avatar`): gradients, the layer
  * filters (shadow / hand-cut border / character), the card and the drawn characters
- * `#st-rabbit|bear|dog|dulcimer|cat`.
+ * `#st-rabbit|bear|dog|dulcimer|cat|pea|coconut`.
  * Rendered once at the app root; ids must stay unique in the document.
  */
 export const StickerDefs: React.FC = () => {
@@ -28,6 +28,20 @@ export const StickerDefs: React.FC = () => {
           <stop offset="0" stopColor="#fed7aa" />
           <stop offset=".55" stopColor="#fb923c" />
           <stop offset="1" stopColor="#9a3412" />
+        </radialGradient>
+        <radialGradient id="st-peaFill" cx=".38" cy=".3" r=".8">
+          <stop offset="0" stopColor="#d9f99d" />
+          <stop offset=".55" stopColor="#84cc16" />
+          <stop offset="1" stopColor="#3f6212" />
+        </radialGradient>
+        <linearGradient id="st-pod" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#86efac" />
+          <stop offset="1" stopColor="#166534" />
+        </linearGradient>
+        <radialGradient id="st-coco" cx=".38" cy=".3" r=".8">
+          <stop offset="0" stopColor="#a87a4f" />
+          <stop offset=".6" stopColor="#6b4423" />
+          <stop offset="1" stopColor="#2e1a0b" />
         </radialGradient>
         <radialGradient id="st-brown" cx=".38" cy=".3" r=".8">
           <stop offset="0" stopColor="#b9824f" />
@@ -291,6 +305,89 @@ export const StickerDefs: React.FC = () => {
               dur="2.8s"
               repeatCount="indefinite"
             />
+          </g>
+        </g>
+
+        {/* ГОРОХ: горошина з паростком-чубом (листок погризений), в розкритому стручку з двома пом'ятими сусідами, мішки під очима, без зуба */}
+        <g id="st-pea" stroke="#2b1d14" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+          <path d="M10 74 Q50 98 90 74 Q86 90 50 92 Q14 90 10 74Z" fill="url(#st-pod)" />
+          <circle cx="21" cy="79" r="8" fill="url(#st-peaFill)" />
+          <path d="M17 77 l3 2 M20 76 l-1 4" fill="none" strokeWidth="1" />
+          <ellipse cx="80" cy="80" rx="9" ry="6.5" fill="url(#st-peaFill)" />
+          <path d="M76 80 q4 -2 8 0" fill="none" strokeWidth="1" />
+          <g>
+            <path d="M50 35 C49 26 54 20 50 14 C47 9 41 13 44 17" fill="none" stroke="#3f6212" strokeWidth="2.2" />
+            <path d="M51 25 C58 17 69 18 72 22 C66 29 57 30 51 25Z" fill="#4ade80" strokeWidth="1.4" />
+            <path d="M66 20.5 a2.2 2.2 0 0 0 2.5 3.2 a2.2 2.2 0 0 0 2.5 -1" fill="#14532d" stroke="none" />
+            <path d="M53 25 Q61 23 69 22" fill="none" stroke="#166534" strokeWidth="1" />
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              values="0 50 36; 0 50 36; -8 50 36; 5 50 36; 0 50 36"
+              keyTimes="0;.6;.72;.86;1"
+              dur="3s"
+              repeatCount="indefinite"
+            />
+          </g>
+          <circle cx="50" cy="60" r="26" fill="url(#st-peaFill)" />
+          <path d="M33 48 q3 -2 6 0 M58 46 q4 -3 8 -1" fill="none" stroke="#3f6212" strokeWidth="1.4" />
+          <circle cx="40" cy="57" r="5.6" fill="#fff" />
+          <circle cx="41.5" cy="58" r="2.3" fill="#111" stroke="none" />
+          <circle cx="61" cy="56" r="4.4" fill="#fff" />
+          <circle cx="60" cy="57.5" r="1.8" fill="#111" stroke="none" />
+          <path d="M55.6 55 L66 53.5" fill="none" strokeWidth="1.8" />
+          <path d="M34.5 64 Q40 67 45.5 64 M56 63 Q61 65.5 66 63" fill="none" stroke="#7c3aed" strokeWidth="1.1" opacity=".7" />
+          <path d="M40 71 Q50 78 61 70" fill="#3f1d0b" strokeWidth="1.5" />
+          <rect x="44" y="71.2" width="3.4" height="3.4" rx=".5" fill="#fffbeb" strokeWidth="1" />
+          <rect x="52" y="71.8" width="3.4" height="3.6" rx=".5" fill="#fffbeb" strokeWidth="1" />
+          <rect x="62" y="64" width="11" height="4.5" rx="1.3" fill="url(#st-plaster)" strokeWidth="1" transform="rotate(32 67.5 66.2)" />
+          <g fill="#3f6212" stroke="none">
+            <circle cx="38" cy="73" r=".7" />
+            <circle cx="35" cy="70" r=".7" />
+            <circle cx="64" cy="73" r=".7" />
+          </g>
+        </g>
+
+        {/* ОСЯ: кокос-волоцюга — кудлаті волокна, тріщина на пластирі, з маківки трубочка з обдертою парасолькою */}
+        <g id="st-coconut" stroke="#2b1d14" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+          <g>
+            <path d="M58 40 L70 12" fill="none" stroke="#ec4899" strokeWidth="3" />
+            <path d="M58 40 L70 12" fill="none" stroke="#fdf2f8" strokeWidth="1" strokeDasharray="2 2.5" />
+            <path d="M54 16 Q70 -4 90 13 L85 15 L82 11 L78 16 L73 12 L68 17 L63 13 L59 17Z" fill="#facc15" strokeWidth="1.4" />
+            <path d="M71 3 L70.5 13 M62 8 L64 15 M80 6 L79 14" fill="none" stroke="#ca8a04" strokeWidth="1" />
+            <path d="M82 11 L86 7" fill="none" stroke="#2b1d14" strokeWidth="1" />
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              values="0 58 40; 4 58 40; -3 58 40; 0 58 40"
+              dur="2.4s"
+              repeatCount="indefinite"
+            />
+          </g>
+          <circle cx="50" cy="61" r="28" fill="url(#st-coco)" />
+          <path
+            d="M26 46 l-5 -3 M30 40 l-3 -5 M37 35 l-1 -6 M45 33 l1 -6 M52 33 l3 -6 M74 46 l5 -3 M78 54 l6 -1 M23 55 l-6 0 M24 70 l-5 3 M77 70 l5 3"
+            fill="none"
+            stroke="#4a2c17"
+            strokeWidth="1.4"
+          />
+          <path d="M32 50 q4 3 2 8 M66 44 q4 4 3 8 M60 80 q5 -2 9 1 M30 74 q3 4 8 4" fill="none" stroke="#a87a4f" strokeWidth="1" />
+          <ellipse cx="40" cy="56" rx="5" ry="5.5" fill="#fff" />
+          <circle cx="41" cy="57" r="2.2" fill="#111" stroke="none" />
+          <path d="M34.5 52.5 Q40 49 45.5 53" fill="none" strokeWidth="1.8" />
+          <path d="M55 57 Q61 54.5 67 57 Q61 59 55 57Z" fill="#fff" />
+          <path d="M55 57 Q61 54.5 67 57" fill="none" strokeWidth="2.2" />
+          <circle cx="61" cy="57.3" r="1.2" fill="#111" stroke="none" />
+          <ellipse cx="50" cy="66" rx="3.4" ry="2.6" fill="#1c0f05" />
+          <path d="M40 74 Q46 71 52 74 Q58 77 62 73" fill="none" strokeWidth="1.6" />
+          <path d="M44 74.5 l1 3 l1.5 -2.6" fill="#fffbeb" strokeWidth="1" />
+          <path d="M29 62 L35 66 L31 69 L37 73" fill="none" stroke="#1c0f05" strokeWidth="1.4" />
+          <rect x="26" y="64" width="13" height="4.6" rx="1.3" fill="url(#st-plaster)" strokeWidth="1" transform="rotate(48 32.5 66.3)" />
+          <g fill="#2e1a0b" stroke="none">
+            <circle cx="45" cy="79" r=".7" />
+            <circle cx="52" cy="80" r=".7" />
+            <circle cx="57" cy="78.5" r=".7" />
+            <circle cx="48" cy="82" r=".7" />
           </g>
         </g>
 
