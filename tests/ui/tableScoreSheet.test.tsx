@@ -59,4 +59,15 @@ describe('TableScoreSheet', () => {
     render(<TableScoreSheet players={players} trump={null} onTrump={() => {}} onApply={() => {}} onClose={() => {}} />);
     expect((screen.getByRole('button', { name: 'Вписати всім' }) as HTMLButtonElement).disabled).toBe(true);
   });
+
+  it('will not write anything until a photo is recognised', () => {
+    const onApply = vi.fn();
+    render(<TableScoreSheet players={players} trump="♠" onTrump={() => {}} onApply={onApply} onClose={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Остання взятка — Ося' }));
+    const apply = screen.getByRole('button', { name: 'Вписати всім' }) as HTMLButtonElement;
+    expect(apply.disabled).toBe(true);
+    expect(screen.getByText('Спершу зроби фото столу')).toBeTruthy();
+    fireEvent.click(apply);
+    expect(onApply).not.toHaveBeenCalled();
+  });
 });

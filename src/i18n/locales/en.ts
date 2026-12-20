@@ -78,6 +78,7 @@ export const en: typeof uk = {
       missing: '{{n}} of 32 not found: {{cards}}',
       allFound: 'All 32 cards found',
       apply: 'Write for everyone',
+      needPhoto: 'Take a photo of the table first',
     },
     errors: {
       quota: "Today's Gemini limit is used up. Enter the score by hand or add cards with “+”.",

@@ -233,9 +233,11 @@ export const TableScoreSheet: React.FC<TableScoreSheetProps> = ({ players, trump
         </div>
       ))}
 
+      {trump && piles.length === 0 && <p className="mt-3 text-xs text-token-b">{t('photo.table.needPhoto')}</p>}
       <button
         type="button"
-        disabled={!trump}
+        // No recognised piles → nothing to score: combos alone would overwrite real scores.
+        disabled={!trump || piles.length === 0}
         onClick={() => onApply(Object.fromEntries(totals.filter((x) => x.counts).map((x) => [x.p.id, x.total])))}
         className="mt-3 w-full py-3.5 rounded-xl font-bold text-neutral-900 bg-gradient-to-r from-gold-from to-gold-to disabled:opacity-40"
       >
