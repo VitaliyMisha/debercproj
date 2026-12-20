@@ -1,4 +1,4 @@
-import { normalizeCards, RANKS, SUITS } from '../src/utils/cardPoints';
+import { normalizeCards, RANKS, SUITS } from '../src/utils/cardPoints.js';
 
 /** Vercel Function: photo of a player's tricks → recognised cards via Gemini. The key never leaves the server. */
 
@@ -10,6 +10,7 @@ interface Env {
 // ~4.5 MB of base64 — Vercel's request body limit; the client downsizes photos well below it.
 const MAX_BODY = 6_000_000;
 const DEFAULT_MODEL = 'gemini-flash-latest';
+const RETRY_MS = 1000;
 
 const PROMPT = `The photo shows playing cards from a 32-card deck (7, 8, 9, 10, J, Q, K, A in four suits), usually fanned out and overlapping.
 List every card you can identify, each one once. Use rank "J" for jack (В), "Q" for queen (Д), "K" for king (К), "A" for ace (Т).
@@ -54,14 +55,21 @@ export async function handleRecognize(request: Request, env: Env): Promise<Respo
   }
 
   const model = env.model || DEFAULT_MODEL;
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': env.key },
-    body: JSON.stringify({
-      contents: [{ parts: [{ inline_data: { mime_type: mimeType, data: image } }, { text: PROMPT }] }],
-      generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA, temperature: 0 },
-    }),
-  }).catch(() => null);
+  const call = () =>
+    fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': env.key as string },
+      body: JSON.stringify({
+        contents: [{ parts: [{ inline_data: { mime_type: mimeType, data: image } }, { text: PROMPT }] }],
+        generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA, temperature: 0 },
+      }),
+    }).catch(() => null);
+  let res = await call();
+  // 503 "high demand" from Gemini is common and short-lived: one retry saves a re-shoot at the table.
+  if (res?.status === 503) {
+    await new Promise((r) => setTimeout(r, RETRY_MS));
+    res = await call();
+  }
 
   if (res?.status === 429) return json({ error: 'quota' }, 429);
   if (!res?.ok) return json({ error: 'failed' }, 502);

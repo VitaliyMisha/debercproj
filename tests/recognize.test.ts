@@ -70,4 +70,20 @@ describe('handleRecognize', () => {
     expect(res.status).toBe(502);
     expect(await res.json()).toEqual({ error: 'failed' });
   });
+
+  it('retries once when Gemini is overloaded (503)', async () => {
+    vi.useFakeTimers();
+    const ok = { candidates: [{ content: { parts: [{ text: JSON.stringify({ cards: [{ rank: 'A', suit: '♥' }] }) }] } }] };
+    const f = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('{}', { status: 503 }))
+      .mockResolvedValueOnce(Response.json(ok));
+    vi.stubGlobal('fetch', f);
+    const pending = handleRecognize(req({ image: 'AAAA', mimeType: 'image/jpeg' }), env);
+    await vi.advanceTimersByTimeAsync(1000);
+    const res = await pending;
+    vi.useRealTimers();
+    expect(f).toHaveBeenCalledTimes(2);
+    expect(await res.json()).toEqual({ cards: [{ rank: 'A', suit: '♥' }] });
+  });
 });

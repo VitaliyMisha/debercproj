@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { handleRecognize } from './api/recognize';
+import { handleRecognize } from './api/recognize.js';
 
 /** Dev only: serve the Vercel Function at /api/recognize (`vercel dev` is off-limits), key from .env.local. */
 const devApi = (env: Record<string, string>): Plugin => ({
