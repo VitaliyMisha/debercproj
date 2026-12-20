@@ -1,8 +1,12 @@
+import { Camera } from 'lucide-react';
 import type React from 'react';
-import { type ChangeEvent, useRef } from 'react';
+import { type ChangeEvent, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import type { GameRulesConfig, Player } from '../types';
+import type { Suit } from '../utils/cardPoints';
 import { Avatar } from './Avatar';
+import { PhotoScoreSheet } from './PhotoScoreSheet';
 
 interface RoundFormProps {
   players: Player[];
@@ -52,6 +56,10 @@ const RoundForm: React.FC<RoundFormProps> = ({
   const validTokens = allowVis ? TOKEN_HINTS : (['Б', 'ХВ', 'БХВ'] as const);
 
   const inputRefs = useRef(new Map<number, HTMLInputElement>());
+  const [photoFor, setPhotoFor] = useState<Player | null>(null);
+  // One trump per hand: remembered with its round number, so a new round starts without one.
+  const [trump, setTrump] = useState<{ round: number; suit: Suit } | null>(null);
+  const roundTrump = trump?.round === roundNumber ? trump.suit : null;
   const addButtonRef = useRef<HTMLButtonElement>(null);
 
   // БХВ takes the round's single Б slot too.
@@ -128,6 +136,16 @@ const RoundForm: React.FC<RoundFormProps> = ({
               <div className="flex items-center gap-3">
                 <Avatar name={p.name} className="w-16 h-16" />
                 <span className="flex-1 text-white/80 font-sans text-sm truncate">{p.name}</span>
+
+                <button
+                  type="button"
+                  onClick={() => setPhotoFor(p)}
+                  aria-label={t('photo.open', { name: p.name })}
+                  className="shrink-0 w-10 h-10 rounded-xl grid place-items-center border border-gold-to/40 bg-gold-from/15 text-gold-to
+                    hover:border-gold-to transition-all duration-150 active:scale-[0.93]"
+                >
+                  <Camera size={20} />
+                </button>
 
                 <div className="relative shrink-0 w-28">
                   <input
@@ -222,6 +240,23 @@ const RoundForm: React.FC<RoundFormProps> = ({
           {isAddDisabled ? t('round.fillAll') : t('round.addRound')}
         </button>
       </div>
+
+      {/* Portal: .liquid-glass has backdrop-filter + overflow-hidden, which would trap a fixed sheet. */}
+      {photoFor &&
+        createPortal(
+          <PhotoScoreSheet
+            player={photoFor}
+            trump={roundTrump}
+            onTrump={(suit) => setTrump({ round: roundNumber, suit })}
+            onApply={(points) => {
+              onScoreChange({ target: { value: String(points) } } as ChangeEvent<HTMLInputElement>, photoFor.id);
+              setPhotoFor(null);
+              focusNextEmpty(photoFor.id);
+            }}
+            onClose={() => setPhotoFor(null)}
+          />,
+          document.body
+        )}
     </div>
   );
 };
