@@ -1,9 +1,32 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { handleRecognize } from './api/recognize';
 
-export default defineConfig({
+/** Dev only: serve the Vercel Function at /api/recognize (`vercel dev` is off-limits), key from .env.local. */
+const devApi = (env: Record<string, string>): Plugin => ({
+  name: 'dev-api',
+  apply: 'serve',
+  configureServer(server) {
+    server.middlewares.use('/api/recognize', async (req, res) => {
+      const chunks: Buffer[] = [];
+      for await (const chunk of req) chunks.push(chunk as Buffer);
+      const request = new Request(`http://${req.headers.host}/api/recognize`, {
+        method: req.method,
+        headers: req.headers as Record<string, string>,
+        body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
+      });
+      const response = await handleRecognize(request, { key: env.GEMINI_API_KEY, model: env.GEMINI_MODEL });
+      res.statusCode = response.status;
+      res.setHeader('content-type', 'application/json');
+      res.end(await response.text());
+    });
+  },
+});
+
+export default defineConfig(({ mode }) => ({
   plugins: [
+    devApi(loadEnv(mode, process.cwd(), '')),
     react(),
     VitePWA({
       registerType: 'autoUpdate',
@@ -36,4 +59,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));
