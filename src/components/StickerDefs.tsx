@@ -348,46 +348,53 @@ export const StickerDefs: React.FC = () => {
           </g>
         </g>
 
-        {/* ОСЯ: кокос-волоцюга — кудлаті волокна, тріщина на пластирі, з маківки трубочка з обдертою парасолькою */}
+        {/* ОСЯ: розрізаний кокос-волоцюга — кудлата шкаралупа з тріщиною на пластирі, біла м'якоть надкушена, з молока стирчить трубочка з обдертою парасолькою */}
         <g id="st-coconut" stroke="#2b1d14" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+          <circle cx="50" cy="61" r="28" fill="url(#st-coco)" />
+          <path
+            d="M26 46 l-5 -3 M30 40 l-3 -5 M37 35 l-1 -6 M45 33 l1 -6 M74 46 l5 -3 M78 54 l6 -1 M23 55 l-6 0 M24 70 l-5 3 M77 70 l5 3 M40 87 l-2 5 M60 87 l2 5"
+            fill="none"
+            stroke="#4a2c17"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M50 38 C63 38 73 47 73 60 C73 64 71 66 72.5 69 C70 71 68.5 70.5 67.5 73 C65 75.5 66 77 63.5 78.5 C59 82 55 84 50 84 C37 84 27 74 27 61 C27 48 37 38 50 38Z"
+            fill="#fffaf0"
+          />
+          <path d="M31 52 Q35 44 43 41" fill="none" stroke="#fff" strokeWidth="2.2" opacity=".9" />
+          <path d="M40 80 Q50 83 60 79.5 M33 72 Q36 77 41 79.5" fill="none" stroke="#e7dcc3" strokeWidth="1.2" />
+          <ellipse cx="58" cy="44" rx="7" ry="3.6" fill="#efe4c8" strokeWidth="1.2" />
+          <path d="M53.5 43.5 Q57 42 60 43" fill="none" stroke="#fff" strokeWidth="1" />
+          <ellipse cx="40" cy="57" rx="5" ry="5.5" fill="#fff" />
+          <circle cx="41" cy="58" r="2.2" fill="#111" stroke="none" />
+          <path d="M34.5 53 Q40 49.5 45.5 53.5" fill="none" strokeWidth="1.8" />
+          <path d="M54 57 Q60 54.5 66 57 Q60 59 54 57Z" fill="#fff" />
+          <path d="M54 57 Q60 54.5 66 57" fill="none" strokeWidth="2.2" />
+          <circle cx="60" cy="57.3" r="1.2" fill="#111" stroke="none" />
+          <path d="M35 63.5 Q40 66 45 63.5" fill="none" stroke="#a78bfa" strokeWidth="1.1" opacity=".7" />
+          <ellipse cx="50" cy="65" rx="2.8" ry="2.1" fill="#6b4423" strokeWidth="1.2" />
+          <path d="M41 72 Q46 69.5 51 72 Q56 74.5 60 71" fill="none" strokeWidth="1.6" />
+          <path d="M45 72.2 l1 3 l1.5 -2.7" fill="#fff" strokeWidth="1" />
+          <g fill="#8b6f4e" stroke="none">
+            <circle cx="44" cy="77" r=".7" />
+            <circle cx="50" cy="78" r=".7" />
+            <circle cx="55" cy="76.5" r=".7" />
+          </g>
+          <path d="M22.5 54 L27 57 L23.5 60 L27.5 63" fill="none" stroke="#1c0f05" strokeWidth="1.4" />
+          <rect x="18" y="55" width="12" height="4.6" rx="1.3" fill="url(#st-plaster)" strokeWidth="1" transform="rotate(70 24 57.3)" />
           <g>
-            <path d="M58 40 L70 12" fill="none" stroke="#ec4899" strokeWidth="3" />
-            <path d="M58 40 L70 12" fill="none" stroke="#fdf2f8" strokeWidth="1" strokeDasharray="2 2.5" />
+            <path d="M58 44 L70 12" fill="none" stroke="#ec4899" strokeWidth="3" />
+            <path d="M58 44 L70 12" fill="none" stroke="#fdf2f8" strokeWidth="1" strokeDasharray="2 2.5" />
             <path d="M54 16 Q70 -4 90 13 L85 15 L82 11 L78 16 L73 12 L68 17 L63 13 L59 17Z" fill="#facc15" strokeWidth="1.4" />
             <path d="M71 3 L70.5 13 M62 8 L64 15 M80 6 L79 14" fill="none" stroke="#ca8a04" strokeWidth="1" />
             <path d="M82 11 L86 7" fill="none" stroke="#2b1d14" strokeWidth="1" />
             <animateTransform
               attributeName="transform"
               type="rotate"
-              values="0 58 40; 4 58 40; -3 58 40; 0 58 40"
+              values="0 58 44; 4 58 44; -3 58 44; 0 58 44"
               dur="2.4s"
               repeatCount="indefinite"
             />
-          </g>
-          <circle cx="50" cy="61" r="28" fill="url(#st-coco)" />
-          <path
-            d="M26 46 l-5 -3 M30 40 l-3 -5 M37 35 l-1 -6 M45 33 l1 -6 M52 33 l3 -6 M74 46 l5 -3 M78 54 l6 -1 M23 55 l-6 0 M24 70 l-5 3 M77 70 l5 3"
-            fill="none"
-            stroke="#4a2c17"
-            strokeWidth="1.4"
-          />
-          <path d="M32 50 q4 3 2 8 M66 44 q4 4 3 8 M60 80 q5 -2 9 1 M30 74 q3 4 8 4" fill="none" stroke="#a87a4f" strokeWidth="1" />
-          <ellipse cx="40" cy="56" rx="5" ry="5.5" fill="#fff" />
-          <circle cx="41" cy="57" r="2.2" fill="#111" stroke="none" />
-          <path d="M34.5 52.5 Q40 49 45.5 53" fill="none" strokeWidth="1.8" />
-          <path d="M55 57 Q61 54.5 67 57 Q61 59 55 57Z" fill="#fff" />
-          <path d="M55 57 Q61 54.5 67 57" fill="none" strokeWidth="2.2" />
-          <circle cx="61" cy="57.3" r="1.2" fill="#111" stroke="none" />
-          <ellipse cx="50" cy="66" rx="3.4" ry="2.6" fill="#1c0f05" />
-          <path d="M40 74 Q46 71 52 74 Q58 77 62 73" fill="none" strokeWidth="1.6" />
-          <path d="M44 74.5 l1 3 l1.5 -2.6" fill="#fffbeb" strokeWidth="1" />
-          <path d="M29 62 L35 66 L31 69 L37 73" fill="none" stroke="#1c0f05" strokeWidth="1.4" />
-          <rect x="26" y="64" width="13" height="4.6" rx="1.3" fill="url(#st-plaster)" strokeWidth="1" transform="rotate(48 32.5 66.3)" />
-          <g fill="#2e1a0b" stroke="none">
-            <circle cx="45" cy="79" r=".7" />
-            <circle cx="52" cy="80" r=".7" />
-            <circle cx="57" cy="78.5" r=".7" />
-            <circle cx="48" cy="82" r=".7" />
           </g>
         </g>
 
